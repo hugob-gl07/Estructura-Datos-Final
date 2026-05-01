@@ -1,0 +1,94 @@
+@startuml ArbolBusquedaBinariaRecursivo
+
+skinparam classAttributeIconSize 0
+
+interface InterfazArbolBinarioDeBusqueda<T> {
+    + add(T elemento): void
+    + getGrado(): int
+    + getAltura(): int
+    + isArbolHomogeneo(): boolean
+    + isArbolCompleto(): boolean
+    + isArbolCasiCompleto(): boolean
+    + getListaPreOrden(): Lista<T>
+    + getListaPostOrden(): Lista<T>
+    + getListaOrdenCentral(): Lista<T>
+    + getListaDatosNivel(int nivel): Lista<T>
+    + getCamino(T destino): Lista<T>
+    + getSubArbolIzquierda(): InterfazArbolBinarioDeBusqueda<T>
+    + getSubArbolDerecha(): InterfazArbolBinarioDeBusqueda<T>
+    + remove(T elemento): void
+    + clear(): void
+}
+
+class "ArbolBinarioBusquedaRecursivo<T>" as ABR {
+    # Nodo raiz
+    --
+    + add(T elemento): void
+    + getGrado(): int
+    + getAltura(): int
+    + isArbolHomogeneo(): boolean
+    + isArbolCompleto(): boolean
+    + isArbolCasiCompleto(): boolean
+    + getListaOrdenCentral(): Lista<T>
+    + getListaPreOrden(): Lista<T>
+    + getListaPostOrden(): Lista<T>
+    + getListaDatosNivel(int nivel): Lista<T>
+    + getCamino(T destino): Lista<T>
+    + getSubArbolIzquierda(): InterfazArbolBinarioDeBusqueda<T>
+    + getSubArbolDerecha(): InterfazArbolBinarioDeBusqueda<T>
+    + remove(T elemento): void
+    + clear(): void
+    + {abstract} getSuma(): int
+}
+
+class "Nodo <<inner>>" as Nodo {
+    ~ T dato
+    ~ Nodo izquierdo
+    ~ Nodo derecho
+    --
+    ~ Nodo(T dato)
+    ~ getDato(): T
+    ~ setDato(T dato): void
+    ~ getIzquierdo(): Nodo
+    ~ setIzquierdo(Nodo n): void
+    ~ getDerecho(): Nodo
+    ~ setDerecho(Nodo n): void
+    ~ esHoja(): boolean
+    ~ getGradoNodo(): int
+}
+
+class "Lista<E> <<inner>>" as Lista {
+    - NodoLista cabeza
+    - int tamano
+    --
+    + add(E elemento): void
+    + remove(int index): void
+    + get(int index): E
+    + size(): int
+    + isEmpty(): boolean
+    + toString(): String
+}
+
+class ArbolBinarioDeBusquedaEnteros {
+    --
+    + add(Integer elemento): void
+    + getSuma(): int
+    + getSubArbolIzquierda(): ArbolBinarioDeBusquedaEnteros
+    + getSubArbolDerecha(): ArbolBinarioDeBusquedaEnteros
+}
+
+class ArbolBinarioDeBusquedaFloats {
+    --
+    + add(Float elemento): void
+    + getSuma(): int
+    + getSubArbolIzquierda(): ArbolBinarioDeBusquedaFloats
+    + getSubArbolDerecha(): ArbolBinarioDeBusquedaFloats
+}
+
+InterfazArbolBinarioDeBusqueda  <|..  ABR                          : implements
+ABR                             <|--  ArbolBinarioDeBusquedaEnteros : extends
+ABR                             <|--  ArbolBinarioDeBusquedaFloats  : extends
+ABR                             *-->  Nodo                          : raiz (inner class)
+ABR                              ..>  Lista                         : usa (inner class)
+
+@enduml

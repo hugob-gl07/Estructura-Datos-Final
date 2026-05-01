@@ -1,0 +1,56 @@
+@startuml ArbolRojoNegro
+
+skinparam classAttributeIconSize 0
+
+class NodoRojoNegro {
+    - int valor
+    - boolean esRojo
+    - NodoRojoNegro izquierdo
+    - NodoRojoNegro derecho
+    - NodoRojoNegro padre
+    --
+    + NodoRojoNegro(int valor)
+    + getValor(): int
+    + setValor(int valor): void
+    + getEsRojo(): boolean
+    + setEsRojo(boolean esRojo): void
+    + getIzquierdo(): NodoRojoNegro
+    + setIzquierdo(NodoRojoNegro n): void
+    + getDerecho(): NodoRojoNegro
+    + setDerecho(NodoRojoNegro n): void
+    + getPadre(): NodoRojoNegro
+    + setPadre(NodoRojoNegro p): void
+}
+
+class ArbolRojoNegro {
+    - NodoRojoNegro raiz
+    --
+    + ArbolRojoNegro()
+    + insertar(int valor): void
+    + inordenRojoNegro(): void
+}
+
+note right of NodoRojoNegro
+  Todo nodo nuevo nace ROJO.
+  La raíz siempre es NEGRO.
+  No hay dos rojos consecutivos.
+  Todo camino raíz→hoja nula
+  tiene el mismo nº de negros.
+end note
+
+note right of ArbolRojoNegro
+  Operaciones privadas de equilibrio:
+  · hermano()       → nodo hermano
+  · pintarNegro()   → color negro
+  · pintarRojo()    → color rojo
+  · rotarDerecha()  → rotación LL
+  · rotarIzquierda()→ rotación RR
+  · insertarBST()   → inserción BST
+  · buscarNodo()    → búsqueda BST
+  · fixInsert()     → reequilibrio
+end note
+
+ArbolRojoNegro  o-->  NodoRojoNegro : raiz
+NodoRojoNegro   o-->  NodoRojoNegro : izquierdo / derecho / padre
+
+@enduml

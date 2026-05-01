@@ -1,0 +1,67 @@
+@startuml ArbolFamilia
+
+skinparam classAttributeIconSize 0
+
+interface Serializable <<java.io>>
+
+class "Nodo<T>" as Nodo {
+    - T dato
+    - Nodo<T> nodoIzquierda
+    - Nodo<T> nodoDerecha
+    --
+    + Nodo(T dato)
+    + getDato(): T
+    + setDato(T dato): void
+    + getNodoIzquierda(): Nodo<T>
+    + setNodoIzquierda(Nodo<T> n): void
+    + getNodoDerecha(): Nodo<T>
+    + setNodoDerecha(Nodo<T> n): void
+}
+
+class ArbolFamilia {
+    --
+    + {static} crear(): Nodo<String>
+}
+
+class ArbolPaises {
+    --
+    + {static} crear(): Nodo<String>
+}
+
+class Main {
+    - {static} Scanner teclado
+    --
+    + {static} main(String[] args): void
+    + {static} jugar(Nodo<String> nodoActual): void
+    + {static} guardar(Nodo<String> raiz, String nombreArchivo): void
+    + {static} cargar(String nombreArchivo): Nodo<String>
+}
+
+note right of Nodo
+  izquierda = respuesta "sí"
+  derecha   = respuesta "no"
+  hoja      = resultado final
+  interno   = pregunta
+end note
+
+note right of ArbolFamilia
+  Identifica 8 parentescos:
+  Padre, Madre, Abuelo, Abuela,
+  Hijo, Hija, Hermano, Hermana
+end note
+
+note right of ArbolPaises
+  Identifica 8 países mediante
+  preguntas geográficas
+  (Greenwich, ecuador, continente)
+end note
+
+Serializable         <|..  Nodo         : implements
+ArbolFamilia          ..>  Nodo         : crea árbol de decisión
+ArbolPaises           ..>  Nodo         : crea árbol de decisión
+Main                  ..>  ArbolFamilia : llama a crear()
+Main                  ..>  ArbolPaises  : llama a crear()
+Main                  o-->  Nodo        : carga / guarda raíz
+Nodo                  o-->  Nodo        : nodoIzquierda / nodoDerecha
+
+@enduml
