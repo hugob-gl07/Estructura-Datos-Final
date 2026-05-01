@@ -1,0 +1,99 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+    BackgroundColor White
+    ArrowColor #2688d4
+    BorderColor #2688d4
+}
+
+package Grafo_Conocimiento {
+
+    interface IGrafo<T> {
+        + addVertice(v: Vertice<T>)
+        + conectar(origen: Vertice<T>, destino: Vertice<T>, predicado: String, coste: double)
+        + buscarVertice(info: T): Vertice<T>
+        + ejecutarDijkstra(origen: Vertice<T>)
+        + ejecutarKruskal(): Lista<Arco<T>>
+        + esConexo(): boolean
+        + resetEstados()
+        + imprimirBaseConocimiento()
+        + getGradoEntrada(v: Vertice<T>): int
+        + getGradoSalida(v: Vertice<T>): int
+    }
+
+    class Grafo<T> {
+        - listaVertices: Lista<Vertice<T>>
+        - listaArcos: ListaArcos<T>
+        + Grafo()
+        + addVertice(v: Vertice<T>)
+        + conectar(o, d, p, c)
+        + buscarVertice(info: T): Vertice<T>
+        + esConexo(): boolean
+        + ejecutarDijkstra(origen)
+        + ejecutarKruskal(): Lista<Arco<T>>
+        - minDistance(): Vertice<T>
+        - ordenarArcosPorCoste()
+        - buscarRaiz(padre: int[], i: int): int
+    }
+
+    class Vertice<T> << (P,#BFD6FF) package-private >> {
+        # data: T
+        # arcosSalida: Lista<Arco<T>>
+        # arcosEntrada: Lista<Arco<T>>
+        # distancia: double
+        # visitado: boolean
+        # anterior: Vertice<T>
+        + Vertice(data: T)
+    }
+
+    class Arco<T> << (P,#BFD6FF) package-private >> {
+        # origen: Vertice<T>
+        # destino: Vertice<T>
+        # coste: double
+        # predicado: String
+        + Arco(o, d, p, c)
+        + getOrigen(): Vertice<T>
+        + getDestino(): Vertice<T>
+        + getCoste(): double
+        + getPredicado(): String
+        + compareTo(otro: Arco<T>): int
+    }
+
+    class Lista<E> {
+        - cabeza: NodoLista
+        - tamano: int
+        + add(elemento: E)
+        + get(index: int): E
+        + remove(index: int)
+        + set(index: int, elemento: E)
+        + size(): int
+        + isEmpty(): boolean
+    }
+
+    class ListaArcos<T> {
+        + buscarPorPredicado(p: String): Arco<T>
+    }
+
+    class Camino<T> {
+        - camino: Lista<Vertice<T>>
+        - coste: double
+        + Camino(lista, coste)
+        + toString(): String
+    }
+
+    '' Relaciones
+    IGrafo <|.. Grafo : implementa
+    Grafo *-- Lista : contiene vértices
+    Grafo *-- ListaArcos : contiene arcos maestros
+
+    Vertice "1" *-- "0..*" Arco : arcosSalida / arcosEntrada
+    Arco o-- Vertice : origen / destino
+
+    Lista <|-- ListaArcos : hereda
+    Camino o-- Lista : usa para ruta
+
+    Lista +- NodoLista : clase interna
+}
+
+@enduml

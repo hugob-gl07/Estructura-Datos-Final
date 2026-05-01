@@ -1,0 +1,122 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+    BackgroundColor White
+    ArrowColor #2688d4
+    BorderColor #2688d4
+}
+
+package BST_Recursivo {
+
+    interface InterfazArbolBinarioDeBusqueda<T extends Comparable<T>> {
+        + add(elemento: T)
+        + getGrado(): int
+        + getAltura(): int
+        + isArbolHomogeneo(): boolean
+        + isArbolCompleto(): boolean
+        + isArbolCasiCompleto(): boolean
+        + getListaPreOrden(): Lista<T>
+        + getListaPostOrden(): Lista<T>
+        + getListaOrdenCentral(): Lista<T>
+        + getListaDatosNivel(nivel: int): Lista<T>
+        + getCamino(destino: T): Lista<T>
+        + getSubArbolIzquierda(): InterfazArbolBinarioDeBusqueda<T>
+        + getSubArbolDerecha(): InterfazArbolBinarioDeBusqueda<T>
+        + remove(elemento: T)
+        + clear()
+    }
+
+    abstract class ArbolBinarioBusquedaRecursivo<T extends Comparable<T>> {
+        # raiz: Nodo
+        + add(elemento: T)
+        - addRecursivo(actual: Nodo, elemento: T): Nodo
+        + getGrado(): int
+        - getGradoRecursivo(nodo: Nodo): int
+        + getAltura(): int
+        - getAlturaRecursivo(nodo: Nodo): int
+        + isArbolHomogeneo(): boolean
+        - isHomogeneoRecursivo(nodo: Nodo): boolean
+        + getListaDatosNivel(nivel: int): Lista<T>
+        - getListaNivelRecursivo(nodo, nivelObj, nivelAct, lista)
+        + getCamino(destino: T): Lista<T>
+        - getCaminoRecursivo(nodo, destino, camino): boolean
+        + getListaOrdenCentral(): Lista<T>
+        - inOrden(nodo, lista)
+        + {abstract} getSuma(): int
+        + getSubArbolIzquierda(): InterfazArbolBinarioDeBusqueda<T>
+        + getSubArbolDerecha(): InterfazArbolBinarioDeBusqueda<T>
+        + isArbolCompleto(): boolean
+        + isArbolCasiCompleto(): boolean
+        - contarNodos(nodo: Nodo): int
+        - esCasiCompletoRecursivo(nodo, indice, totalNodos): boolean
+        + remove(elemento: T)
+        - removeRecursivo(actual: Nodo, elemento: T): Nodo
+        - encontrarMinimo(nodo: Nodo): T
+        + clear()
+    }
+
+    '' Clases Internas de ArbolBinarioBusquedaRecursivo
+    class Nodo << (P,#BFD6FF) private >> {
+        ~ dato: T
+        ~ izquierdo: Nodo
+        ~ derecho: Nodo
+        ~ Nodo(dato: T)
+        ~ getDato(): T
+        ~ setDato(dato: T)
+        ~ getIzquierdo(): Nodo
+        # setIzquierdo(izquierdo: Nodo)
+        ~ getDerecho(): Nodo
+        # setDerecho(derecho: Nodo)
+        ~ esHoja(): boolean
+        + getGradoNodo(): int
+    }
+
+    class Lista<E> << (S,#FFCC00) static >> {
+        - cabeza: NodoLista
+        - tamano: int
+        + add(elemento: E)
+        + remove(index: int)
+        + size(): int
+        + toString(): String
+        + get(index: int): E
+        + isEmpty(): boolean
+    }
+
+    class NodoLista << (P,#BFD6FF) private >> {
+        ~ contenido: E
+        ~ siguiente: NodoLista
+        ~ NodoLista(contenido: E)
+    }
+
+    '' Subclases Concretas
+    class ArbolBinarioDeBusquedaEnteros {
+        + getSuma(): int
+        + getSubArbolIzquierda(): ArbolBinarioDeBusquedaEnteros
+        + getSubArbolDerecha(): ArbolBinarioDeBusquedaEnteros
+        + add(elemento: Integer)
+    }
+
+    class ArbolBinarioDeBusquedaFloats {
+        + getSuma(): int
+        + getSubArbolIzquierda(): ArbolBinarioDeBusquedaFloats
+        + getSubArbolDerecha(): ArbolBinarioDeBusquedaFloats
+        + add(elemento: Float)
+    }
+
+    '' Relaciones
+    InterfazArbolBinarioDeBusqueda <|.. ArbolBinarioBusquedaRecursivo : implementa
+    ArbolBinarioBusquedaRecursivo <|-- ArbolBinarioDeBusquedaEnteros : hereda
+    ArbolBinarioBusquedaRecursivo <|-- ArbolBinarioDeBusquedaFloats : hereda
+
+    ArbolBinarioBusquedaRecursivo o-- Nodo : contiene raíz
+
+    Nodo "1" *-- "0..1" Nodo : izquierdo
+    Nodo "1" *-- "0..1" Nodo : derecho
+
+    Lista +- NodoLista : clase interna
+    ArbolBinarioBusquedaRecursivo +- Nodo : clase interna
+    ArbolBinarioBusquedaRecursivo +- Lista : clase interna
+}
+
+@enduml
